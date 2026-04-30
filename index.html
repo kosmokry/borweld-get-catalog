@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITR® GET Construction — Каталог зубьев и адаптеров</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --red: #D32F2F;
+    --red-dark: #9A0007;
+    --red-light: #FF6659;
+    --black: #0D0D0D;
+    --dark: #1A1A1A;
+    --mid: #2A2A2A;
+    --surface: #1E1E1E;
+    --border: #333333;
+    --text: #E8E8E8;
+    --muted: #888888;
+    --accent: #FF4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-itr {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--text);
+    letter-spacing: 4px;
+    line-height: 1;
+    position: relative;
+  }
+  .logo-itr::before, .logo-itr::after {
+    content: '≡';
+    color: var(--red);
+    font-size: 28px;
+    vertical-align: middle;
+    margin: 0 6px;
+  }
+
+  .header-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--text);
+  }
+  .header-text p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .header-stats {
+    margin-left: auto;
+    text-align: right;
+  }
+  .header-stats .count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .header-stats .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* MAIN LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: calc(100vh - 84px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 20px;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 84px);
+    overflow-y: auto;
+  }
+
+  .sidebar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  /* DIMENSION INPUTS */
+  .dim-group {
+    margin-bottom: 18px;
+  }
+
+  .dim-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .dim-badge {
+    width: 30px;
+    height: 30px;
+    background: var(--red);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .dim-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .dim-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-wrap label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .input-wrap input {
+    width: 100%;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .input-wrap input:focus {
+    border-color: var(--red);
+  }
+
+  .input-wrap input::placeholder {
+    color: #555;
+  }
+
+  .input-wrap .unit {
+    position: absolute;
+    right: 8px;
+    bottom: 9px;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* TOLERANCE */
+  .tolerance-section {
+    margin-bottom: 20px;
+    padding: 14px;
+    background: var(--mid);
+    border: 1px solid var(--border);
+  }
+
+  .tolerance-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .tolerance-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tolerance-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--red);
+    height: 4px;
+  }
+
+  .tolerance-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--red-light);
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* SECTION FILTER */
+  .section-filter {
+    margin-bottom: 20px;
+  }
+
+  .section-filter label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-filter select {
+    width: 100%;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 8px 10px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .section-filter select:focus {
+    border-color: var(--red);
+  }
+
+  /* ACTION BUTTONS */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    padding: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--red); color: var(--text); }
+
+  /* DIAGRAM */
+  .diagram-wrap {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .diagram-title {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .diagram-svg {
+    width: 100%;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 8px 36px 8px 10px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--red); }
+
+  .search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    padding: 24px 28px;
+  }
+
+  /* RESULTS BAR */
+  .results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .results-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .results-count span { color: var(--red); }
+
+  .sort-select {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    padding: 6px 10px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead tr {
+    background: var(--surface);
+    border-bottom: 2px solid var(--red);
+  }
+
+  thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  thead th:hover { color: var(--text); }
+
+  thead th.sorted-asc::after { content: ' ↑'; color: var(--red); }
+  thead th.sorted-desc::after { content: ' ↓'; color: var(--red); }
+
+  .th-dim {
+    color: var(--red-light) !important;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #222;
+    transition: background 0.1s;
+  }
+
+  tbody tr:hover {
+    background: rgba(211, 47, 47, 0.06);
+  }
+
+  tbody tr.highlight {
+    background: rgba(211, 47, 47, 0.12);
+    border-left: 3px solid var(--red);
+  }
+
+  td {
+    padding: 9px 12px;
+    color: var(--text);
+  }
+
+  .td-pn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--red-light);
+  }
+
+  .td-dim {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F5F5F5;
+    text-align: right;
+  }
+
+  .td-dim.matched {
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.06);
+  }
+
+  .td-section {
+    font-size: 11px;
+    color: var(--muted);
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .td-kg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  .empty-state h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .page-btn {
+    width: 32px;
+    height: 32px;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .page-btn:hover { border-color: var(--red); }
+  .page-btn.active { background: var(--red); border-color: var(--red); color: white; font-weight: 700; }
+  .page-btn:disabled { opacity: 0.3; cursor: default; }
+
+  .page-info {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 8px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-itr">ITR</div>
+  <div class="header-text">
+    <h1>GET Construction — Wear Parts</h1>
+    <p>Каталог зубьев и адаптеров 2025 · Цифровой поиск по размерам</p>
+  </div>
+  <div class="header-stats">
+    <div class="count" id="totalCount">214</div>
+    <div class="label">позиций в базе</div>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- DIAGRAM -->
+    <div class="diagram-wrap">
+      <div class="diagram-title">Схема измерений (A / B / C / D)</div>
+      <svg class="diagram-svg" viewBox="0 0 280 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tooth profile side view -->
+        <g transform="translate(10,10)">
+          <!-- Body of tooth -->
+          <path d="M20 90 L20 40 L80 10 L140 35 L140 90 Z" fill="#2A2A2A" stroke="#555" stroke-width="1.5"/>
+          <!-- Pin hole -->
+          <circle cx="115" cy="62" r="10" fill="#1A1A1A" stroke="#555" stroke-width="1.5"/>
+          <!-- A dimension line (length) -->
+          <line x1="20" y1="105" x2="140" y2="105" stroke="#FF4444" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arrl)"/>
+          <text x="80" y="118" fill="#FF4444" font-size="11" font-family="Bebas Neue" text-anchor="middle" letter-spacing="1">A</text>
+          <!-- B dimension line (width top) -->
+          <line x1="145" y1="10" x2="145" y2="35" stroke="#FFD700" stroke-width="1.5"/>
+          <line x1="141" y1="10" x2="149" y2="10" stroke="#FFD700" stroke-width="1"/>
+          <line x1="141" y1="35" x2="149" y2="35" stroke="#FFD700" stroke-width="1"/>
+          <text x="158" y="26" fill="#FFD700" font-size="11" font-family="Bebas Neue" letter-spacing="1">B</text>
+          <!-- C dimension line (height at adapter end) -->
+          <line x1="155" y1="35" x2="155" y2="90" stroke="#44FF88" stroke-width="1.5"/>
+          <line x1="151" y1="35" x2="159" y2="35" stroke="#44FF88" stroke-width="1"/>
+          <line x1="151" y1="90" x2="159" y2="90" stroke="#44FF88" stroke-width="1"/>
+          <text x="165" y="66" fill="#44FF88" font-size="11" font-family="Bebas Neue" letter-spacing="1">C</text>
+          <!-- D dimension line -->
+          <line x1="15" y1="40" x2="15" y2="90" stroke="#66AAFF" stroke-width="1.5"/>
+          <line x1="11" y1="40" x2="19" y2="40" stroke="#66AAFF" stroke-width="1"/>
+          <line x1="11" y1="90" x2="19" y2="90" stroke="#66AAFF" stroke-width="1"/>
+          <text x="3" y="68" fill="#66AAFF" font-size="11" font-family="Bebas Neue" letter-spacing="1">D</text>
+        </g>
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6 Z" fill="#FF4444"/>
+          </marker>
+          <marker id="arrl" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto">
+            <path d="M6 0 L0 3 L6 6 Z" fill="#FF4444"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- DIMENSION FILTERS -->
+    <div class="sidebar-title">Фильтр по размерам (мм)</div>
+
+    <div class="dim-group">
+      <div class="dim-header">
+        <div class="dim-badge" style="background:#FF4444">A</div>
+        <span class="dim-label">Длина зуба</span>
+      </div>
+      <div class="dim-inputs">
+        <div class="input-wrap">
+          <label>Мин</label>
+          <input type="number" id="a_min" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+        <div class="input-wrap">
+          <label>Макс</label>
+          <input type="number" id="a_max" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dim-group">
+      <div class="dim-header">
+        <div class="dim-badge" style="background:#C49A00">B</div>
+        <span class="dim-label">Ширина горловины</span>
+      </div>
+      <div class="dim-inputs">
+        <div class="input-wrap">
+          <label>Мин</label>
+          <input type="number" id="b_min" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+        <div class="input-wrap">
+          <label>Макс</label>
+          <input type="number" id="b_max" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dim-group">
+      <div class="dim-header">
+        <div class="dim-badge" style="background:#1E8C4A">C</div>
+        <span class="dim-label">Высота у адаптера</span>
+      </div>
+      <div class="dim-inputs">
+        <div class="input-wrap">
+          <label>Мин</label>
+          <input type="number" id="c_min" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+        <div class="input-wrap">
+          <label>Макс</label>
+          <input type="number" id="c_max" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dim-group">
+      <div class="dim-header">
+        <div class="dim-badge" style="background:#2255AA">D</div>
+        <span class="dim-label">Высота у носка</span>
+      </div>
+      <div class="dim-inputs">
+        <div class="input-wrap">
+          <label>Мин</label>
+          <input type="number" id="d_min" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+        <div class="input-wrap">
+          <label>Макс</label>
+          <input type="number" id="d_max" placeholder="—" min="0" max="9999">
+          <span class="unit">мм</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXACT VALUE MODE -->
+    <div class="tolerance-section">
+      <div class="tolerance-label">Допуск при точном значении: <span class="tolerance-val" id="tolVal">±5 мм</span></div>
+      <div class="tolerance-row">
+        <input type="range" id="tolerance" min="0" max="30" value="5" step="1">
+      </div>
+      <div style="font-size:10px;color:#666;margin-top:6px">Если вводите точное значение в оба поля (мин=макс), допуск применяется автоматически</div>
+    </div>
+
+    <!-- SECTION FILTER -->
+    <div class="section-filter">
+      <label>Тип продукта</label>
+      <select id="sectionFilter">
+        <option value="">— Все типы —</option>
+      </select>
+    </div>
+
+    <!-- SEARCH BY PN -->
+    <div class="search-wrap">
+      <input type="text" id="pnSearch" placeholder="Поиск по артикулу (PN)…">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="applyFilters()">НАЙТИ</button>
+      <button class="btn btn-secondary" onclick="clearFilters()">СБРОСИТЬ</button>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="results-bar">
+      <div class="results-count">
+        НАЙДЕНО: <span id="foundCount">214</span> позиций
+      </div>
+      <select class="sort-select" id="sortSelect" onchange="renderTable()">
+        <option value="pn">Сортировка: по PN</option>
+        <option value="A">Сортировка: по A (↑)</option>
+        <option value="A_desc">Сортировка: по A (↓)</option>
+        <option value="B">Сортировка: по B</option>
+        <option value="C">Сортировка: по C</option>
+        <option value="D">Сортировка: по D</option>
+        <option value="kg">Сортировка: по весу</option>
+        <option value="section">Сортировка: по типу</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table id="mainTable">
+        <thead>
+          <tr>
+            <th onclick="sortBy('pn')">Артикул (PN)</th>
+            <th onclick="sortBy('A')" class="th-dim">A</th>
+            <th onclick="sortBy('B')" class="th-dim">B</th>
+            <th onclick="sortBy('C')" class="th-dim">C</th>
+            <th onclick="sortBy('D')" class="th-dim">D</th>
+            <th onclick="sortBy('kg')">Вес</th>
+            <th onclick="sortBy('section')">Тип продукта</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-icon">⚙️</div>
+      <h3>Ничего не найдено</h3>
+      <p>Попробуйте изменить диапазоны размеров или увеличить допуск</p>
+    </div>
+
+    <div class="pagination" id="paginationWrap"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"pn":"1U3202TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":165.0,"B":6.0,"C":65.0,"D":57.0,"kg":1.3},{"pn":"6Y3222TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":200.0,"B":7.0,"C":84.0,"D":69.0,"kg":2.3},{"pn":"1U3252TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":215.0,"B":9.0,"C":95.0,"D":78.0,"kg":3.0},{"pn":"1U3302TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":240.0,"B":10.0,"C":111.0,"D":93.0,"kg":4.4},{"pn":"1U3352TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":286.0,"B":12.0,"C":122.0,"D":106.0,"kg":6.8},{"pn":"7T3402TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":318.0,"B":14.0,"C":141.0,"D":127.0,"kg":10.6},{"pn":"1U3452TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":360.0,"B":13.0,"C":144.0,"D":140.0,"kg":14.5},{"pn":"9W8552TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":381.0,"B":15.0,"C":162.0,"D":160.0,"kg":18.2},{"pn":"6I6602TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":457.0,"B":18.0,"C":198.0,"D":202.0,"kg":36.0},{"pn":"4T4702TLU","section":"ITR® UNIK® TIGER LONG TIPS","A":483.0,"B":20.0,"C":212.0,"D":205.0,"kg":40.0},{"pn":"1U3302WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":243.0,"B":102.0,"C":110.0,"D":88.0,"kg":5.0},{"pn":"1U3352WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":286.0,"B":121.0,"C":117.0,"D":104.0,"kg":7.5},{"pn":"7T3402WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":318.0,"B":141.0,"C":132.0,"D":122.0,"kg":11.8},{"pn":"1U3452WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":331.0,"B":182.0,"C":150.0,"D":146.0,"kg":15.2},{"pn":"9W8552WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":381.0,"B":184.0,"C":155.0,"D":160.0,"kg":19.6},{"pn":"6I6602WTLU","section":"ITR® UNIK® TWIN TIGER LONG TIPS","A":457.0,"B":235.0,"C":190.0,"D":200.0,"kg":37.6},{"pn":"1U3209U","section":"ITR® UNIK® PENETRATION TIPS","A":150.0,"B":18.0,"C":63.0,"D":56.0,"kg":1.1},{"pn":"9J4259U","section":"ITR® UNIK® PENETRATION TIPS","A":190.0,"B":25.0,"C":92.0,"D":80.0,"kg":3.0},{"pn":"9J4309U","section":"ITR® UNIK® PENETRATION TIPS","A":218.0,"B":27.0,"C":106.0,"D":90.0,"kg":4.4},{"pn":"9J4359U","section":"ITR® UNIK® PENETRATION TIPS","A":239.0,"B":34.0,"C":116.0,"D":104.0,"kg":5.8},{"pn":"6Y7409U","section":"ITR® UNIK® PENETRATION TIPS","A":265.0,"B":35.0,"C":135.0,"D":123.0,"kg":9.0},{"pn":"9W8459U","section":"ITR® UNIK® PENETRATION TIPS","A":317.0,"B":39.0,"C":139.0,"D":142.0,"kg":12.3},{"pn":"9W8559U","section":"ITR® UNIK® PENETRATION TIPS","A":330.0,"B":52.0,"C":150.0,"D":162.0,"kg":16.2},{"pn":"7I7609U","section":"ITR® UNIK® PENETRATION TIPS","A":410.0,"B":62.0,"C":192.0,"D":200.0,"kg":34.0},{"pn":"4T4709U","section":"ITR® UNIK® PENETRATION TIPS","A":419.0,"B":64.0,"C":216.0,"D":220.0,"kg":41.5},{"pn":"1U3202U","section":"ITR® UNIK® LONG TIPS","A":146.0,"B":36.0,"C":67.0,"D":63.0,"kg":1.2},{"pn":"6Y3222U","section":"ITR® UNIK® LONG TIPS","A":168.0,"B":46.0,"C":85.0,"D":75.0,"kg":2.4},{"pn":"1U3252U","section":"ITR® UNIK® LONG TIPS","A":192.0,"B":49.0,"C":91.0,"D":81.0,"kg":2.8},{"pn":"1U3302U","section":"ITR® UNIK® LONG TIPS","A":214.0,"B":56.0,"C":103.0,"D":93.0,"kg":4.4},{"pn":"1U3352U","section":"ITR® UNIK® LONG TIPS","A":246.0,"B":63.0,"C":115.0,"D":109.0,"kg":6.8},{"pn":"7T3402U","section":"ITR® UNIK® LONG TIPS","A":273.0,"B":74.0,"C":134.0,"D":126.0,"kg":10.5},{"pn":"9W8452U","section":"ITR® UNIK® LONG TIPS","A":294.0,"B":82.0,"C":139.0,"D":142.0,"kg":12.4},{"pn":"9W8552U","section":"ITR® UNIK® LONG TIPS","A":336.0,"B":101.0,"C":154.0,"D":165.0,"kg":19.0},{"pn":"6I6602U","section":"ITR® UNIK® LONG TIPS","A":393.0,"B":127.0,"C":186.0,"D":207.0,"kg":36.4},{"pn":"4T4702U","section":"ITR® UNIK® LONG TIPS","A":418.0,"B":140.0,"C":212.0,"D":211.0,"kg":44.8},{"pn":"6I8802U","section":"ITR® UNIK® LONG TIPS","A":490.0,"B":167.0,"C":262.0,"D":259.0,"kg":85.0},{"pn":"1959209U","section":"ITR® H/D UNIK® LONG TIPS","A":148.0,"B":45.0,"C":62.0,"D":54.0,"kg":1.6},{"pn":"8E4222U","section":"ITR® H/D UNIK® LONG TIPS","A":178.0,"B":54.0,"C":77.0,"D":69.0,"kg":2.8},{"pn":"9N4252U","section":"ITR® H/D UNIK® LONG TIPS","A":200.0,"B":61.0,"C":94.0,"D":82.0,"kg":4.7},{"pn":"9N4302U","section":"ITR® H/D UNIK® LONG TIPS","A":223.0,"B":69.0,"C":101.0,"D":91.0,"kg":5.9},{"pn":"9N4352U","section":"ITR® H/D UNIK® LONG TIPS","A":253.0,"B":82.0,"C":115.0,"D":105.0,"kg":9.0},{"pn":"8E4402U","section":"ITR® H/D UNIK® LONG TIPS","A":278.0,"B":95.0,"C":125.0,"D":120.0,"kg":12.3},{"pn":"9N4452U","section":"ITR® H/D UNIK® LONG TIPS","A":310.0,"B":114.0,"C":138.0,"D":136.0,"kg":18.0},{"pn":"9N4552U","section":"ITR® H/D UNIK® LONG TIPS","A":350.0,"B":131.0,"C":153.0,"D":163.0,"kg":27.6},{"pn":"7Y0602U","section":"ITR® H/D UNIK® LONG TIPS","A":415.0,"B":151.0,"C":184.0,"D":191.0,"kg":45.4},{"pn":"1U3202SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":156.0,"B":60.0,"C":67.0,"D":60.0,"kg":1.5},{"pn":"6Y3222SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":185.0,"B":72.0,"C":85.0,"D":72.0,"kg":2.7},{"pn":"1U3252SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":200.0,"B":78.0,"C":98.0,"D":83.0,"kg":4.0},{"pn":"1U3302SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":235.0,"B":90.0,"C":112.0,"D":97.0,"kg":5.4},{"pn":"1U3352SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":267.0,"B":105.0,"C":117.0,"D":108.0,"kg":7.7},{"pn":"7T3402SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":300.0,"B":120.0,"C":134.0,"D":124.0,"kg":11.6},{"pn":"9W8452SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":324.0,"B":130.0,"C":145.0,"D":142.0,"kg":15.4},{"pn":"9W8552SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":369.0,"B":153.0,"C":155.0,"D":165.0,"kg":23.2},{"pn":"6I6602SYLU","section":"ITR® UNIK® SYMMETRICAL TIPS","A":419.0,"B":190.0,"C":190.0,"D":200.0,"kg":37.5},{"pn":"1U3202RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":165.0,"B":42.0,"C":64.0,"D":59.0,"kg":1.5},{"pn":"6Y3222RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":200.0,"B":50.0,"C":82.0,"D":71.0,"kg":2.7},{"pn":"1U3252RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":220.0,"B":60.0,"C":93.0,"D":80.0,"kg":3.5},{"pn":"1U3302RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":250.0,"B":72.0,"C":105.0,"D":92.0,"kg":5.5},{"pn":"1U3352RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":275.0,"B":85.0,"C":117.0,"D":108.0,"kg":8.2},{"pn":"7T3402RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":300.0,"B":100.0,"C":130.0,"D":124.0,"kg":11.2},{"pn":"1U3452RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":328.0,"B":105.0,"C":146.0,"D":142.0,"kg":14.0},{"pn":"1U3552RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":380.0,"B":130.0,"C":155.0,"D":163.0,"kg":22.5},{"pn":"6I6602RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":440.0,"B":160.0,"C":188.0,"D":194.0,"kg":37.7},{"pn":"4T4702RCU","section":"ITR® UNIK® ROCK CHISEL TIPS","A":480.0,"B":166.0,"C":211.0,"D":218.0,"kg":51.0},{"pn":"1359600CEU","section":"ITR® UNIK® ROCK ABRASION TIPS","A":460.0,"B":155.0,"C":190.0,"D":194.0,"kg":50.0},{"pn":"1359700CEU","section":"ITR® UNIK® ROCK ABRASION TIPS","A":500.0,"B":172.0,"C":210.0,"D":215.0,"kg":68.0},{"pn":"1359800CEU","section":"ITR® UNIK® ROCK ABRASION TIPS","A":505.0,"B":212.0,"C":264.0,"D":264.0,"kg":88.0},{"pn":"1U3202PTU","section":"ITR® UNIK® ABRASION PENETRATION TIPS","A":168.0,"B":46.0,"C":71.0,"D":62.0,"kg":1.8},{"pn":"6I8802PTU","section":"ITR® UNIK® ABRASION PENETRATION TIPS","A":505.0,"B":212.0,"C":254.0,"D":250.0,"kg":93.0},{"pn":"6I8803U","section":"ITR® UNIK® ABRASION PENETRATION TIPS","A":475.0,"B":256.0,"C":248.0,"D":256.0,"kg":111.0},{"pn":"1U3202LU","section":"ITR® UNIK® LONG FOR LOADER","A":161.0,"B":61.0,"C":68.0,"D":60.0,"kg":1.7},{"pn":"6Y3222LU","section":"ITR® UNIK® LONG FOR LOADER","A":180.0,"B":72.0,"C":84.0,"D":74.0,"kg":2.7},{"pn":"1U3252LU","section":"ITR® UNIK® LONG FOR LOADER","A":200.0,"B":78.0,"C":94.0,"D":76.0,"kg":3.4},{"pn":"1U3302LU","section":"ITR® UNIK® LONG FOR LOADER","A":230.0,"B":90.0,"C":104.0,"D":90.0,"kg":5.5},{"pn":"1U3352LU","section":"ITR® UNIK® LONG FOR LOADER","A":254.0,"B":105.0,"C":119.0,"D":106.0,"kg":8.3},{"pn":"7T3402LU","section":"ITR® UNIK® LONG FOR LOADER","A":295.0,"B":120.0,"C":134.0,"D":126.0,"kg":12.5},{"pn":"UETZ1RCU","section":"ITR® UNIK® UNI-Z® TYPE ROCK CHISEL TIPS","A":144.3,"B":47.0,"C":53.2,"D":53.6,"kg":1.15},{"pn":"UETZ2RCU","section":"ITR® UNIK® UNI-Z® TYPE ROCK CHISEL TIPS","A":175.0,"B":52.0,"C":65.1,"D":64.8,"kg":1.79},{"pn":"UETZ3RCU","section":"ITR® UNIK® UNI-Z® TYPE ROCK CHISEL TIPS","A":222.0,"B":65.0,"C":74.0,"D":80.1,"kg":3.6},{"pn":"1U3202","section":"CAT® STYLE LONG TIPS","A":145.0,"B":45.0,"C":63.0,"D":55.0,"kg":1.3},{"pn":"6Y3222","section":"CAT® STYLE LONG TIPS","A":168.0,"B":55.0,"C":81.0,"D":67.0,"kg":2.0},{"pn":"1U3252","section":"CAT® STYLE LONG TIPS","A":192.0,"B":60.0,"C":86.0,"D":74.0,"kg":3.0},{"pn":"1U3302","section":"CAT® STYLE LONG TIPS","A":213.0,"B":73.0,"C":99.0,"D":87.0,"kg":4.0},{"pn":"1U3352","section":"CAT® STYLE LONG TIPS","A":245.0,"B":87.0,"C":111.0,"D":101.0,"kg":6.3},{"pn":"7T3402","section":"CAT® STYLE LONG TIPS","A":270.0,"B":103.0,"C":122.0,"D":117.0,"kg":9.5},{"pn":"9W8452","section":"CAT® STYLE LONG TIPS","A":294.0,"B":113.0,"C":133.0,"D":131.0,"kg":12.0},{"pn":"9W8552","section":"CAT® STYLE LONG TIPS","A":336.0,"B":140.0,"C":148.0,"D":154.0,"kg":18.0},{"pn":"6I6602","section":"CAT® STYLE LONG TIPS","A":395.0,"B":170.0,"C":186.0,"D":195.0,"kg":32.0},{"pn":"4T4702","section":"CAT® STYLE LONG TIPS","A":419.0,"B":181.0,"C":213.0,"D":201.0,"kg":39.0},{"pn":"1959209","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":148.0,"B":48.0,"C":63.0,"D":59.0,"kg":1.4},{"pn":"9N4252","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":200.0,"B":61.0,"C":94.0,"D":78.0,"kg":4.0},{"pn":"9N4302","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":223.0,"B":69.0,"C":106.0,"D":91.0,"kg":5.0},{"pn":"9N4352","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":253.0,"B":88.0,"C":116.0,"D":104.0,"kg":8.0},{"pn":"8E4402","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":278.0,"B":101.0,"C":130.0,"D":119.0,"kg":11.0},{"pn":"9N4452","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":310.0,"B":114.0,"C":141.0,"D":136.0,"kg":16.4},{"pn":"9N4552","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":350.0,"B":143.0,"C":155.0,"D":160.0,"kg":24.5},{"pn":"7Y0602","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":410.0,"B":172.0,"C":190.0,"D":195.0,"kg":43.0},{"pn":"6I8802","section":"CAT® STYLE HEAVY DUTY LONG TIPS","A":490.0,"B":210.0,"C":250.0,"D":250.0,"kg":86.0},{"pn":"1U3201","section":"CAT® STYLE SHORT TIPS","A":133.0,"B":50.0,"C":63.0,"D":55.0,"kg":1.2},{"pn":"1U3251","section":"CAT® STYLE SHORT TIPS","A":165.0,"B":63.0,"C":86.0,"D":74.0,"kg":2.5},{"pn":"1U3301","section":"CAT® STYLE SHORT TIPS","A":184.0,"B":76.0,"C":96.0,"D":88.0,"kg":7.3},{"pn":"1U3351","section":"CAT® STYLE SHORT TIPS","A":207.0,"B":86.0,"C":107.0,"D":102.0,"kg":5.4},{"pn":"7T3401","section":"CAT® STYLE SHORT TIPS","A":237.0,"B":102.0,"C":126.0,"D":119.0,"kg":8.6},{"pn":"9W8451","section":"CAT® STYLE SHORT TIPS","A":260.0,"B":112.0,"C":107.0,"D":132.0,"kg":10.0},{"pn":"9W8551","section":"CAT® STYLE SHORT TIPS","A":280.0,"B":138.0,"C":150.0,"D":158.0,"kg":15.0},{"pn":"6I6601","section":"CAT® STYLE SHORT TIPS","A":340.0,"B":168.0,"C":182.0,"D":196.0,"kg":27.0},{"pn":"1U3252RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":220.0,"B":24.0,"C":92.0,"D":80.0,"kg":3.4},{"pn":"1U3302RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":250.0,"B":28.0,"C":104.0,"D":94.0,"kg":5.0},{"pn":"1U3352RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":278.0,"B":36.0,"C":117.0,"D":109.0,"kg":8.0},{"pn":"7T3402RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":300.0,"B":40.0,"C":130.0,"D":122.0,"kg":11.0},{"pn":"1U3452RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":328.0,"B":42.0,"C":140.0,"D":136.0,"kg":13.5},{"pn":"9W8552RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":380.0,"B":52.0,"C":155.0,"D":163.0,"kg":22.0},{"pn":"6I6602RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":440.0,"B":70.0,"C":189.0,"D":195.0,"kg":37.0},{"pn":"4T4702RC","section":"CAT® STYLE ROCK CHISEL TIPS","A":480.0,"B":62.0,"C":212.0,"D":213.0,"kg":49.0},{"pn":"1U3209","section":"CAT® STYLE PENETRATION TIPS","A":150.0,"B":25.0,"C":64.0,"D":58.0,"kg":1.0},{"pn":"9J4259","section":"CAT® STYLE PENETRATION TIPS","A":195.0,"B":32.0,"C":87.0,"D":76.0,"kg":2.5},{"pn":"9J4309","section":"CAT® STYLE PENETRATION TIPS","A":218.0,"B":38.0,"C":96.0,"D":88.0,"kg":3.8},{"pn":"9J4359","section":"CAT® STYLE PENETRATION TIPS","A":240.0,"B":47.0,"C":110.0,"D":106.0,"kg":5.0},{"pn":"6Y7409","section":"CAT® STYLE PENETRATION TIPS","A":265.0,"B":50.0,"C":125.0,"D":119.0,"kg":8.0},{"pn":"9W8459","section":"CAT® STYLE PENETRATION TIPS","A":290.0,"B":53.0,"C":132.0,"D":132.0,"kg":9.6},{"pn":"9W8559","section":"CAT® STYLE PENETRATION TIPS","A":330.0,"B":66.0,"C":145.0,"D":154.0,"kg":14.0},{"pn":"7I7609","section":"CAT® STYLE PENETRATION TIPS","A":410.0,"B":82.0,"C":186.0,"D":195.0,"kg":30.0},{"pn":"4T4709","section":"CAT® STYLE PENETRATION TIPS","A":317.0,"B":83.0,"C":216.0,"D":209.0,"kg":39.0},{"pn":"1U3202SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":155.0,"B":56.0,"C":64.0,"D":59.0,"kg":1.3},{"pn":"1U3252SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":200.0,"B":78.0,"C":89.0,"D":76.0,"kg":3.0},{"pn":"1U3302SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":235.0,"B":90.0,"C":102.0,"D":93.0,"kg":5.0},{"pn":"1U3352SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":267.0,"B":105.0,"C":114.0,"D":98.0,"kg":7.0},{"pn":"7T3402SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":300.0,"B":120.0,"C":126.0,"D":122.0,"kg":11.0},{"pn":"9W8452SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":324.0,"B":130.0,"C":134.0,"D":134.0,"kg":13.0},{"pn":"9W8552SYL","section":"CAT® STYLE SYMMETRICAL TIPS","A":369.0,"B":153.0,"C":152.0,"D":163.0,"kg":22.0},{"pn":"9W8209","section":"CAT® STYLE SHARP TIPS","A":162.0,"B":3.0,"C":57.0,"D":56.0,"kg":1.0},{"pn":"9W8259","section":"CAT® STYLE SHARP TIPS","A":213.0,"B":5.0,"C":88.0,"D":75.0,"kg":2.6},{"pn":"9W8309","section":"CAT® STYLE SHARP TIPS","A":240.0,"B":15.0,"C":102.0,"D":94.0,"kg":4.0},{"pn":"9W2359","section":"CAT® STYLE SHARP TIPS","A":265.0,"B":18.0,"C":114.0,"D":110.0,"kg":6.4},{"pn":"6Y5409","section":"CAT® STYLE SHARP TIPS","A":290.0,"B":10.0,"C":130.0,"D":119.0,"kg":8.5},{"pn":"7T8459","section":"CAT® STYLE SHARP TIPS","A":360.0,"B":13.0,"C":134.0,"D":133.0,"kg":12.7},{"pn":"1U3202TL","section":"CAT® STYLE TIGER LONG TIPS","A":162.0,"B":3.0,"C":57.0,"D":56.0,"kg":1.0},{"pn":"6Y3222TL","section":"CAT® STYLE TIGER LONG TIPS","A":199.0,"B":9.0,"C":84.0,"D":69.0,"kg":2.0},{"pn":"1U3252TL","section":"CAT® STYLE TIGER LONG TIPS","A":213.0,"B":5.0,"C":88.0,"D":75.0,"kg":2.6},{"pn":"1U3302TL","section":"CAT® STYLE TIGER LONG TIPS","A":240.0,"B":10.0,"C":104.0,"D":85.0,"kg":4.0},{"pn":"1U3352TL","section":"CAT® STYLE TIGER LONG TIPS","A":265.0,"B":18.0,"C":114.0,"D":110.0,"kg":6.4},{"pn":"7T3402TL","section":"CAT® STYLE TIGER LONG TIPS","A":330.0,"B":22.0,"C":133.0,"D":119.0,"kg":9.4},{"pn":"1U3452TL","section":"CAT® STYLE TIGER LONG TIPS","A":360.0,"B":13.0,"C":134.0,"D":133.0,"kg":13.0},{"pn":"9W8552TL","section":"CAT® STYLE TIGER LONG TIPS","A":365.0,"B":12.0,"C":153.0,"D":162.0,"kg":20.0},{"pn":"6I6602TL","section":"CAT® STYLE TIGER LONG TIPS","A":457.0,"B":20.0,"C":185.0,"D":180.0,"kg":33.0},{"pn":"1U3252WTL","section":"CAT® STYLE TWIN TIGER LONG TIPS","A":216.0,"B":89.0,"C":90.0,"D":79.0,"kg":3.3},{"pn":"1U3302WTL","section":"CAT® STYLE TWIN TIGER LONG TIPS","A":242.0,"B":104.0,"C":104.0,"D":85.0,"kg":5.0},{"pn":"7T3402WTL","section":"CAT® STYLE TWIN TIGER LONG TIPS","A":300.0,"B":150.0,"C":130.0,"D":119.0,"kg":10.4},{"pn":"9W8552WTL","section":"CAT® STYLE TWIN TIGER LONG TIPS","A":365.0,"B":12.0,"C":153.0,"D":162.0,"kg":20.0},{"pn":"6I6602WTL","section":"CAT® STYLE TWIN TIGER LONG TIPS","A":462.0,"B":235.0,"C":185.0,"D":196.0,"kg":37.0},{"pn":"1099200","section":"CAT® STYLE FLARE TIPS","A":155.0,"B":102.0,"C":65.0,"D":56.0,"kg":1.7},{"pn":"1863010","section":"CAT® STYLE FLARE TIPS","A":146.0,"B":117.0,"C":80.0,"D":70.0,"kg":2.6},{"pn":"3G8250","section":"CAT® STYLE FLARE TIPS","A":200.0,"B":112.0,"C":86.0,"D":76.0,"kg":3.0},{"pn":"1073300","section":"CAT® STYLE FLARE TIPS","A":220.0,"B":150.0,"C":102.0,"D":89.0,"kg":5.7},{"pn":"1073350","section":"CAT® STYLE FLARE TIPS","A":240.0,"B":178.0,"C":112.0,"D":104.0,"kg":8.5},{"pn":"1073400","section":"CAT® STYLE FLARE TIPS","A":268.0,"B":207.0,"C":130.0,"D":119.0,"kg":11.5},{"pn":"1073450","section":"CAT® STYLE FLARE TIPS","A":295.0,"B":225.0,"C":142.0,"D":138.0,"kg":16.5},{"pn":"1073550","section":"CAT® STYLE FLARE TIPS","A":336.0,"B":278.0,"C":164.0,"D":162.0,"kg":25.5},{"pn":"4T2203","section":"CAT® STYLE ABRASION","A":146.0,"B":63.0,"C":63.0,"D":60.0,"kg":1.5},{"pn":"6Y6223","section":"CAT® STYLE ABRASION","A":178.0,"B":80.0,"C":80.0,"D":70.0,"kg":3.0},{"pn":"9N4253","section":"CAT® STYLE ABRASION","A":200.0,"B":90.0,"C":94.0,"D":79.0,"kg":4.4},{"pn":"9N4303","section":"CAT® STYLE ABRASION","A":230.0,"B":107.0,"C":106.0,"D":92.0,"kg":7.0},{"pn":"9N4353","section":"CAT® STYLE ABRASION","A":269.0,"B":125.0,"C":119.0,"D":105.0,"kg":11.3},{"pn":"7T3403","section":"CAT® STYLE ABRASION","A":270.0,"B":142.0,"C":134.0,"D":125.0,"kg":13.0},{"pn":"9W1453","section":"CAT® STYLE ABRASION","A":298.0,"B":140.0,"C":140.0,"D":132.0,"kg":15.5},{"pn":"9N4453","section":"CAT® STYLE ABRASION","A":315.0,"B":170.0,"C":147.0,"D":140.0,"kg":21.0},{"pn":"6Y2553","section":"CAT® STYLE ABRASION","A":334.0,"B":176.0,"C":153.0,"D":155.0,"kg":31.0},{"pn":"6I6603","section":"CAT® STYLE ABRASION","A":413.0,"B":228.0,"C":205.0,"D":197.0,"kg":55.6},{"pn":"4T4703","section":"CAT® STYLE ABRASION","A":417.0,"B":228.0,"C":211.0,"D":212.0,"kg":49.0},{"pn":"6I8803","section":"CAT® STYLE ABRASION","A":475.0,"B":296.0,"C":240.0,"D":248.0,"kg":108.0},{"pn":"1359400","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":325.0,"B":103.0,"C":134.0,"D":125.0,"kg":16.0},{"pn":"7T3402PT","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":330.0,"B":104.0,"C":132.0,"D":124.0,"kg":14.4},{"pn":"1386552","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":386.0,"B":135.0,"C":154.0,"D":160.0,"kg":27.0},{"pn":"9W8552PT","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":385.0,"B":140.0,"C":158.0,"D":166.0,"kg":28.0},{"pn":"1359600","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":450.0,"B":159.0,"C":193.0,"D":195.0,"kg":53.0},{"pn":"6I6602PT","section":"CAT® STYLE ABRASION PENETRATION TIPS","A":450.0,"B":164.0,"C":192.0,"D":198.0,"kg":48.0},{"pn":"6I6404","section":"CAT® STYLE WELD ON TWO STRAP","A":252.0,"B":192.0,"C":48.0,"D":17.0,"kg":23.0},{"pn":"6I6405","section":"CAT® STYLE WELD ON TWO STRAP","A":252.0,"B":192.0,"C":48.0,"D":17.0,"kg":23.0},{"pn":"6I6406","section":"CAT® STYLE WELD ON TWO STRAP","A":252.0,"B":192.0,"C":48.0,"D":17.0,"kg":23.0},{"pn":"1590464","section":"CAT® STYLE WELD ON TWO STRAP","A":270.0,"B":138.0,"C":54.0,"D":20.0,"kg":23.0},{"pn":"1590465","section":"CAT® STYLE WELD ON TWO STRAP","A":270.0,"B":138.0,"C":54.0,"D":20.0,"kg":23.0},{"pn":"1590466","section":"CAT® STYLE WELD ON TWO STRAP","A":270.0,"B":138.0,"C":54.0,"D":20.0,"kg":23.0},{"pn":"6I6554","section":"CAT® STYLE WELD ON TWO STRAP","A":336.0,"B":276.0,"C":63.0,"D":27.0,"kg":23.0},{"pn":"6I6555","section":"CAT® STYLE WELD ON TWO STRAP","A":304.0,"B":245.0,"C":63.0,"D":18.0,"kg":23.0},{"pn":"6I6556","section":"CAT® STYLE WELD ON TWO STRAP","A":304.0,"B":245.0,"C":63.0,"D":18.0,"kg":23.0},{"pn":"6I6604","section":"CAT® STYLE WELD ON TWO STRAP","A":360.0,"B":308.0,"C":82.0,"D":30.0,"kg":23.0},{"pn":"6I6605","section":"CAT® STYLE WELD ON TWO STRAP","A":368.0,"B":305.0,"C":82.0,"D":30.0,"kg":23.0},{"pn":"6I6606","section":"CAT® STYLE WELD ON TWO STRAP","A":368.0,"B":305.0,"C":82.0,"D":30.0,"kg":23.0},{"pn":"1324704","section":"CAT® STYLE WELD ON TWO STRAP","A":439.0,"B":349.0,"C":82.0,"D":28.0,"kg":23.0},{"pn":"1711704","section":"CAT® STYLE WELD ON TWO STRAP","A":460.0,"B":333.0,"C":80.0,"D":25.0,"kg":23.0},{"pn":"2227700","section":"CAT® STYLE WELD ON TWO STRAP","A":464.0,"B":314.0,"C":93.0,"D":29.0,"kg":35.0},{"pn":"6I8804","section":"CAT® STYLE WELD ON TWO STRAP","A":435.0,"B":345.0,"C":105.0,"D":24.0,"kg":22.0},{"pn":"1359354","section":"CAT® STYLE WELD ON TWO STRAP","A":200.0,"B":120.0,"C":43.0,"D":13.0,"kg":23.0},{"pn":"1359355","section":"CAT® STYLE WELD ON TWO STRAP","A":200.0,"B":120.0,"C":43.0,"D":13.0,"kg":23.0},{"pn":"1359356","section":"CAT® STYLE WELD ON TWO STRAP","A":200.0,"B":120.0,"C":43.0,"D":13.0,"kg":23.0},{"pn":"1258404","section":"CAT® STYLE WELD ON TWO STRAP","A":230.0,"B":150.0,"C":48.0,"D":15.0,"kg":23.0},{"pn":"1140464","section":"CAT® STYLE WELD ON TWO STRAP","A":308.0,"B":221.0,"C":51.0,"D":24.0,"kg":23.0},{"pn":"1140465","section":"CAT® STYLE WELD ON TWO STRAP","A":308.0,"B":221.0,"C":51.0,"D":24.0,"kg":23.0},{"pn":"1140466","section":"CAT® STYLE WELD ON TWO STRAP","A":308.0,"B":221.0,"C":51.0,"D":24.0,"kg":23.0},{"pn":"1073554","section":"CAT® STYLE WELD ON TWO STRAP","A":368.0,"B":318.0,"C":67.0,"D":25.0,"kg":23.0},{"pn":"1073555","section":"CAT® STYLE WELD ON TWO STRAP","A":368.0,"B":318.0,"C":67.0,"D":25.0,"kg":23.0},{"pn":"1073556","section":"CAT® STYLE WELD ON TWO STRAP","A":368.0,"B":318.0,"C":67.0,"D":25.0,"kg":23.0},{"pn":"3G5307","section":"CAT® STYLE BOLT ON 3 HOLES ADAPTERS","A":86.0,"B":146.0,"C":34.0,"D":83.0,"kg":23.0},{"pn":"3G1357","section":"CAT® STYLE BOLT ON 3 HOLES ADAPTERS","A":86.0,"B":149.0,"C":34.0,"D":83.0,"kg":23.0},{"pn":"3G2357","section":"CAT® STYLE BOLT ON 3 HOLES ADAPTERS","A":105.0,"B":155.0,"C":45.0,"D":83.0,"kg":23.0},{"pn":"9W2451","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":329.0,"B":78.0,"C":169.0,"D":127.0,"kg":14.6},{"pn":"9W2452","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":380.0,"B":80.0,"C":169.0,"D":127.0,"kg":16.0},{"pn":"1140453","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":420.0,"B":80.0,"C":169.0,"D":127.0,"kg":17.0},{"pn":"4T4501","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":380.0,"B":78.0,"C":225.0,"D":156.0,"kg":27.0},{"pn":"4T4502","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":425.0,"B":76.0,"C":225.0,"D":156.0,"kg":29.0},{"pn":"9W4551","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":460.0,"B":76.0,"C":276.0,"D":178.0,"kg":45.0},{"pn":"9W4552","section":"CAT® STYLE RIPPER CENTERLINE TIPS","A":545.0,"B":78.0,"C":280.0,"D":185.0,"kg":49.0},{"pn":"6Y0309","section":"CAT® STYLE RIPPER PENETRATION TIPS","A":278.0,"B":48.0,"C":104.0,"D":84.0,"kg":5.4},{"pn":"6Y0359","section":"CAT® STYLE RIPPER PENETRATION TIPS","A":362.0,"B":52.0,"C":147.0,"D":112.0,"kg":11.0}];
+
+// State
+let filtered = [...DATA];
+let currentPage = 1;
+const PER_PAGE = 50;
+let sortField = null;
+let sortDir = 1;
+
+// Init section select
+const sectionSel = document.getElementById('sectionFilter');
+const sections = [...new Set(DATA.map(d => d.section))].sort();
+sections.forEach(s => {
+  const opt = document.createElement('option');
+  opt.value = s; opt.textContent = s;
+  sectionSel.appendChild(opt);
+});
+
+// Tolerance slider
+const tolSlider = document.getElementById('tolerance');
+const tolVal = document.getElementById('tolVal');
+tolSlider.addEventListener('input', () => {
+  tolVal.textContent = `±${tolSlider.value} мм`;
+});
+
+// Enter key triggers filter
+document.querySelectorAll('input[type="number"]').forEach(inp => {
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter') applyFilters(); });
+});
+document.getElementById('pnSearch').addEventListener('input', applyFilters);
+document.getElementById('sectionFilter').addEventListener('change', applyFilters);
+
+function getVal(id) {
+  const v = document.getElementById(id).value.trim();
+  return v === '' ? null : parseFloat(v);
+}
+
+function inRange(val, minVal, maxVal, tol) {
+  if(minVal === null && maxVal === null) return true;
+  const tol2 = (minVal !== null && maxVal !== null && minVal === maxVal) ? parseFloat(tol) : 0;
+  const lo = minVal !== null ? minVal - tol2 : -Infinity;
+  const hi = maxVal !== null ? maxVal + tol2 : Infinity;
+  return val >= lo && val <= hi;
+}
+
+function applyFilters() {
+  const tol = tolSlider.value;
+  const a_min = getVal('a_min'), a_max = getVal('a_max');
+  const b_min = getVal('b_min'), b_max = getVal('b_max');
+  const c_min = getVal('c_min'), c_max = getVal('c_max');
+  const d_min = getVal('d_min'), d_max = getVal('d_max');
+  const sect = document.getElementById('sectionFilter').value;
+  const pnQ = document.getElementById('pnSearch').value.trim().toUpperCase();
+
+  filtered = DATA.filter(p => {
+    if(!inRange(p.A, a_min, a_max, tol)) return false;
+    if(!inRange(p.B, b_min, b_max, tol)) return false;
+    if(!inRange(p.C, c_min, c_max, tol)) return false;
+    if(!inRange(p.D, d_min, d_max, tol)) return false;
+    if(sect && p.section !== sect) return false;
+    if(pnQ && !p.pn.toUpperCase().includes(pnQ)) return false;
+    return true;
+  });
+
+  currentPage = 1;
+  renderTable();
+}
+
+function clearFilters() {
+  ['a_min','a_max','b_min','b_max','c_min','c_max','d_min','d_max'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('sectionFilter').value = '';
+  document.getElementById('pnSearch').value = '';
+  tolSlider.value = 5;
+  tolVal.textContent = '±5 мм';
+  filtered = [...DATA];
+  currentPage = 1;
+  renderTable();
+}
+
+function sortBy(field) {
+  const headers = document.querySelectorAll('thead th');
+  const fieldMap = {'pn':0,'A':1,'B':2,'C':3,'D':4,'kg':5,'section':6};
+  headers.forEach(h => { h.classList.remove('sorted-asc','sorted-desc'); });
+
+  if(sortField === field) sortDir *= -1;
+  else { sortField = field; sortDir = 1; }
+
+  const idx = fieldMap[field];
+  if(idx !== undefined) {
+    headers[idx].classList.add(sortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+  }
+  renderTable();
+}
+
+function renderTable() {
+  const sort = document.getElementById('sortSelect').value;
+
+  let data = [...filtered];
+
+  // Apply sort
+  const sf = sortField || (sort === 'A' || sort === 'B' || sort === 'C' || sort === 'D' || sort === 'kg' ? sort : sort === 'A_desc' ? 'A' : sort);
+  const sd = (sort === 'A_desc') ? -1 : sortDir;
+
+  data.sort((a, b) => {
+    let va = a[sf], vb = b[sf];
+    if(typeof va === 'string') return va.localeCompare(vb) * sd;
+    return (va - vb) * sd;
+  });
+
+  // Pagination
+  const total = data.length;
+  const pages = Math.ceil(total / PER_PAGE);
+  const start = (currentPage - 1) * PER_PAGE;
+  const pageData = data.slice(start, start + PER_PAGE);
+
+  document.getElementById('foundCount').textContent = total;
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  const empty = document.getElementById('emptyState');
+  if(total === 0) {
+    empty.style.display = 'block';
+    document.getElementById('paginationWrap').innerHTML = '';
+    return;
+  }
+  empty.style.display = 'none';
+
+  // Get filter values for highlighting
+  const a_min = getVal('a_min'), a_max = getVal('a_max');
+  const b_min = getVal('b_min'), b_max = getVal('b_max');
+  const c_min = getVal('c_min'), c_max = getVal('c_max');
+  const d_min = getVal('d_min'), d_max = getVal('d_max');
+  const hasFilter = a_min !== null || a_max !== null || b_min !== null || b_max !== null ||
+                    c_min !== null || c_max !== null || d_min !== null || d_max !== null;
+
+  pageData.forEach(p => {
+    const tr = document.createElement('tr');
+    const dimMatch = (val, mn, mx) => {
+      if(mn === null && mx === null) return false;
+      return true;
+    };
+
+    tr.innerHTML = `
+      <td class="td-pn">${p.pn}</td>
+      <td class="td-dim${dimMatch(p.A,a_min,a_max) ? ' matched' : ''}">${p.A}</td>
+      <td class="td-dim${dimMatch(p.B,b_min,b_max) ? ' matched' : ''}">${p.B}</td>
+      <td class="td-dim${dimMatch(p.C,c_min,c_max) ? ' matched' : ''}">${p.C}</td>
+      <td class="td-dim${dimMatch(p.D,d_min,d_max) ? ' matched' : ''}">${p.D}</td>
+      <td class="td-kg">${p.kg} кг</td>
+      <td class="td-section">${p.section}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Pagination
+  renderPagination(pages);
+}
+
+function renderPagination(pages) {
+  const wrap = document.getElementById('paginationWrap');
+  wrap.innerHTML = '';
+  if(pages <= 1) return;
+
+  const prev = document.createElement('button');
+  prev.className = 'page-btn';
+  prev.textContent = '‹';
+  prev.disabled = currentPage === 1;
+  prev.onclick = () => { currentPage--; renderTable(); };
+  wrap.appendChild(prev);
+
+  const maxBtns = 7;
+  let start = Math.max(1, currentPage - 3);
+  let end = Math.min(pages, start + maxBtns - 1);
+  if(end - start < maxBtns - 1) start = Math.max(1, end - maxBtns + 1);
+
+  for(let i = start; i <= end; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+    btn.textContent = i;
+    btn.onclick = (()=>{const p=i; return ()=>{currentPage=p;renderTable();}})();
+    wrap.appendChild(btn);
+  }
+
+  const next = document.createElement('button');
+  next.className = 'page-btn';
+  next.textContent = '›';
+  next.disabled = currentPage === pages;
+  next.onclick = () => { currentPage++; renderTable(); };
+  wrap.appendChild(next);
+
+  const info = document.createElement('span');
+  info.className = 'page-info';
+  const s = (currentPage-1)*PER_PAGE+1;
+  const e = Math.min(currentPage*PER_PAGE, filtered.length);
+  info.textContent = `${s}–${e} из ${filtered.length}`;
+  wrap.appendChild(info);
+}
+
+// Initial render
+renderTable();
+</script>
+</body>
+</html>
